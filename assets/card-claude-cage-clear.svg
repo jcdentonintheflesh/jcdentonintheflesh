@@ -4,7 +4,7 @@
 <rect x=".5" y=".5" width="589" height="189" fill="none" stroke="#20213a"/>
 <path d="M1 18V1h17M589 172v17h-17" fill="none" stroke="#0e7490" stroke-width="2"/>
 <text x="20" y="28" style="font:11px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em" fill="#8d8fad">// PROJECT</text>
-<text x="570" y="28" text-anchor="end" style="font:11px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em" fill="#8d8fad">Dockerfile</text>
+<text x="570" y="28" text-anchor="end" style="font:11px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em" fill="#8d8fad">Shell</text>
 <text x="20" y="80" style="font:600 30px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.04em" fill="#22d3ee">claude-cage</text>
 <rect x="478" y="52" width="92" height="34" fill="none" stroke="#20213a"/><path d="M496 61l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#fbbf24"/><text x="558" y="76" text-anchor="end" style="font:600 18px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#e0e0e8">5</text>
 <text x="20" y="116" style="font:15px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#e0e0e8">claude code in a docker box, so it</text>
