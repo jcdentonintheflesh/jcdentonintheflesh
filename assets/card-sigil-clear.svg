@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 190" width="590" height="190" role="img" aria-label="sigil: markdown reader for mac. native, no electron.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 190" width="590" height="190" role="img" aria-label="sigil: markdown reader for mac. native swift, six themes.">
 <style>.led{animation:led 2.4s ease-in-out infinite}@keyframes led{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.led{animation:none}}</style>
 <defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#0891b2" opacity=".05"/></pattern></defs><rect width="590" height="190" fill="none"/><rect width="590" height="190" fill="url(#scan)"/>
 <rect x=".5" y=".5" width="589" height="189" fill="none" stroke="#20213a"/>
@@ -8,7 +8,7 @@
 <text x="20" y="80" style="font:600 30px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.04em" fill="#22d3ee">sigil</text>
 
 <text x="20" y="116" style="font:15px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#e0e0e8">markdown reader for mac.</text>
-<text x="20" y="138" style="font:15px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#e0e0e8">native, no electron.</text>
+<text x="20" y="138" style="font:15px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#e0e0e8">native swift, six themes.</text>
 <rect class="led" x="20" y="158" width="9" height="9" fill="#22d3ee"/>
 <text x="38" y="167" style="font:600 11px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em" fill="#22d3ee">NOMINAL</text>
 </svg>

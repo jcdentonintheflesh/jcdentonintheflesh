@@ -107,11 +107,11 @@ AMBER, GREEN, SLATE = "#fbbf24", "#34d399", "#5f6185"
 # name, status, two lines of description. Stars and language come from GitHub.
 PROJECTS = [
     ("sarif", "NOMINAL", "finds award flights and counts", "your visa days. runs locally."),
-    ("claude-cage", "NOMINAL", "claude code in a docker box, so it", "can't touch your ssh keys."),
-    ("sigil", "NOMINAL", "markdown reader for mac.", "native, no electron."),
-    ("claude-code-cheatsheet", "NOMINAL", "the claude code cheat sheet", "as a skill."),
-    ("return-to-dim", "DORMANT", "brings back the dim blue", "theme on x."),
     ("sovereign", "CLASSIFIED", "tells you which claude code session", "is waiting on you. not out yet."),
+    ("claude-cage", "NOMINAL", "claude code in a container, behind a", "network allowlist. its own login."),
+    ("versalife", "CLASSIFIED", "the finance system I run my own", "money on. next.js, postgres."),
+    ("sigil", "NOMINAL", "markdown reader for mac.", "native swift, six themes."),
+    ("return-to-dim", "NOMINAL", "brings the dim theme back to x.", "one css file."),
 ]
 STATE = {"NOMINAL": CYAN, "DORMANT": SLATE, "CLASSIFIED": "#a78bfa"}
 
@@ -281,7 +281,7 @@ def claude_card(stats):
 
 def main():
     os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
-    out = {"header.svg": header(), "rule-open.svg": rule("open source"), "rule-closed.svg": rule("not public"), "rule-comms.svg": rule("comms"),
+    out = {"header.svg": header(), "rule-open.svg": rule("projects"), "rule-closed.svg": rule("not public"), "rule-comms.svg": rule("comms"),
            "rule-telemetry.svg": rule("telemetry"), "btn-x.svg": button("X", "@VXDENTON", True),
            "btn-site.svg": button("//", "PORTFOLIO", False), "btn-tg.svg": button("TG", "VXDENTON", False)}
     public = {r["name"]: r for r in gh("repo", "list", USER, "--visibility", "public", "--limit", "100", "--json", "name,stargazerCount,primaryLanguage") if r["name"] != USER}

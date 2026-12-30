@@ -10,17 +10,15 @@
   <a href="https://t.me/vxdenton"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-tg-clear.svg" /><img src="assets/btn-tg.svg" alt="telegram vxdenton" height="34" /></picture></a>
 </p>
 
-I make dashboards and small tools. Most of it starts as something I needed myself.
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-open-clear.svg" /><img src="assets/rule-open.svg" alt="open source" width="100%" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-open-clear.svg" /><img src="assets/rule-open.svg" alt="projects" width="100%" /></picture>
 
 <p align="center">
   <a href="https://github.com/jcdentonintheflesh/sarif"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sarif-clear.svg" /><img src="assets/card-sarif.svg" alt="sarif: finds award flights and counts your visa days. runs locally." width="49%" /></picture></a>
-  <a href="https://github.com/jcdentonintheflesh/claude-cage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-claude-cage-clear.svg" /><img src="assets/card-claude-cage.svg" alt="claude-cage: claude code in a docker box, so it can't touch your ssh keys." width="49%" /></picture></a>
-  <a href="https://github.com/jcdentonintheflesh/sigil"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sigil-clear.svg" /><img src="assets/card-sigil.svg" alt="sigil: markdown reader for mac. native, no electron." width="49%" /></picture></a>
-  <a href="https://github.com/jcdentonintheflesh/claude-code-cheatsheet"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-claude-code-cheatsheet-clear.svg" /><img src="assets/card-claude-code-cheatsheet.svg" alt="claude-code-cheatsheet: the claude code cheat sheet as a skill." width="49%" /></picture></a>
-  <a href="https://github.com/jcdentonintheflesh/return-to-dim"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-return-to-dim-clear.svg" /><img src="assets/card-return-to-dim.svg" alt="return-to-dim: brings back the dim blue theme on x." width="49%" /></picture></a>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sovereign-clear.svg" /><img src="assets/card-sovereign.svg" alt="sovereign: tells you which claude code session is waiting on you. not out yet." width="49%" /></picture>
+  <a href="https://github.com/jcdentonintheflesh/claude-cage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-claude-cage-clear.svg" /><img src="assets/card-claude-cage.svg" alt="claude-cage: claude code in a container, behind a network allowlist. its own login." width="49%" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-versalife-clear.svg" /><img src="assets/card-versalife.svg" alt="versalife: the finance system I run my own money on. next.js, postgres." width="49%" /></picture>
+  <a href="https://github.com/jcdentonintheflesh/sigil"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sigil-clear.svg" /><img src="assets/card-sigil.svg" alt="sigil: markdown reader for mac. native swift, six themes." width="49%" /></picture></a>
+  <a href="https://github.com/jcdentonintheflesh/return-to-dim"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-return-to-dim-clear.svg" /><img src="assets/card-return-to-dim.svg" alt="return-to-dim: brings the dim theme back to x. one css file." width="49%" /></picture></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-claude-clear.svg" /><img src="assets/rule-claude.svg" alt="claude code" width="100%" /></picture>
@@ -37,6 +35,5 @@ I make dashboards and small tools. Most of it starts as something I needed mysel
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-closed-clear.svg" /><img src="assets/rule-closed.svg" alt="not public" width="100%" /></picture>
 
-- the dashboard I run my own money on
-- the dashboard I run my own bd outreach from
+- a pipeline and competitor tracker for my own bd outreach
 - research reports where I do the data and the design
