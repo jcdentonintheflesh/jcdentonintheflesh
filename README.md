@@ -23,6 +23,12 @@ I make dashboards and small tools. Most of it starts as something I needed mysel
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sovereign-clear.svg" /><img src="assets/card-sovereign.svg" alt="sovereign: tells you which claude code session is waiting on you. not out yet." width="49%" /></picture>
 </p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-claude-clear.svg" /><img src="assets/rule-claude.svg" alt="claude code" width="100%" /></picture>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/claude-code-clear.svg" /><img src="assets/claude-code.svg" alt="claude code usage: messages, tokens, tool calls and active days" width="100%" /></picture>
+</p>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-telemetry-clear.svg" /><img src="assets/rule-telemetry.svg" alt="telemetry" width="100%" /></picture>
 
 <p align="center">

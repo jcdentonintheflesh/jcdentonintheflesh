@@ -201,6 +201,52 @@ def telemetry(days, repos, stars):
 '''
 
 
+def claude_card(stats):
+    """Claude Code usage, from the totals Claude Code keeps on this machine. Counts only:
+    no project names, no prompts, no cost."""
+    import datetime as dt
+    w, h = 1200, 290
+    days = {d["date"]: d["messageCount"] for d in stats["dailyActivity"]}
+    tokens = sum(v for u in stats["modelUsage"].values() for k, v in u.items()
+                 if k in ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens"))
+    tools = sum(d.get("toolCallCount", 0) for d in stats["dailyActivity"])
+    hours = stats.get("hourCounts", {})
+    peak = int(max(hours, key=lambda k: hours[k])) if hours else 0
+    short = lambda n: f"{n / 1e9:.1f}B" if n >= 1e9 else f"{n / 1e6:.1f}M" if n >= 1e6 else f"{n / 1e3:.1f}k" if n >= 1e4 else str(n)
+    tiles = [("MESSAGES", short(stats["totalMessages"])), ("TOKENS", short(tokens)), ("TOOL CALLS", short(tools)),
+             ("ACTIVE DAYS", str(len(days))), ("SINCE", dt.date.fromisoformat(stats["firstSessionDate"][:10]).strftime("%b %Y").upper()),
+             ("PEAK HOUR", f"{peak % 12 or 12} {'AM' if peak < 12 else 'PM'}")]
+    cells = "".join(
+        f'<rect x="{30 + (i % 3) * 150}" y="{56 + (i // 3) * 108}" width="138" height="94" fill="#0e0e16" stroke="{LINE}"/>'
+        f'<text x="{42 + (i % 3) * 150}" y="{78 + (i // 3) * 108}" style="font:10px {MONO};letter-spacing:.16em" fill="{MUTED}">{k}</text>'
+        f'<text x="{42 + (i % 3) * 150}" y="{120 + (i // 3) * 108}" style="font:600 {27 if len(v) <= 6 else 19}px {MONO}" fill="{CYAN}">{v}</text>'
+        for i, (k, v) in enumerate(tiles))
+    # Activity: one square per day, a column per week, from the first session to the last count.
+    end = dt.date.fromisoformat(stats["lastComputedDate"])
+    start = dt.date.fromisoformat(stats["firstSessionDate"][:10])
+    start -= dt.timedelta(days=(start.weekday() + 1) % 7)
+    weeks = (end - start).days // 7 + 1
+    x0, y0 = 520, 78
+    sz = min(16, (w - x0 - 40) / weeks - 3)
+    top = max(days.values())
+    grid = ""
+    for i in range((end - start).days + 1):
+        day = start + dt.timedelta(days=i)
+        n = days.get(day.isoformat(), 0)
+        lvl = 0 if not n else 0.3 + 0.7 * min(1, (n / top) ** 0.4)
+        grid += (f'<rect x="{x0 + (i // 7) * (sz + 3):.1f}" y="{y0 + (i % 7) * (sz + 3):.1f}" width="{sz:.1f}" height="{sz:.1f}" '
+                 f'fill="{CYAN if n else LINE}" opacity="{lvl if n else 1:.2f}"/>')
+    foot = y0 + 7 * (sz + 3) + 22
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Claude Code: {stats["totalMessages"]} messages on {len(days)} active days">
+{SCAN}{frame(w, h, "CLAUDE CODE", "COUNTED TO " + end.strftime("%d %b %Y").upper())}
+{cells}
+<text x="{x0}" y="{y0 - 12}" style="font:10px {MONO};letter-spacing:.16em" fill="{MUTED}">ACTIVITY, ONE SQUARE A DAY</text>
+{grid}
+<text x="{x0}" y="{foot}" style="font:11px {MONO}" fill="{SLATE}">I keep about ten sessions open and never close them, so sessions are not worth counting.</text>
+</svg>
+'''
+
+
 def main():
     os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
     out = {"header.svg": header(), "rule-open.svg": rule("open source"), "rule-closed.svg": rule("not public"), "rule-comms.svg": rule("comms"),
@@ -213,6 +259,11 @@ def main():
                                        ((r or {}).get("primaryLanguage") or {}).get("name", "") if r else "PRIVATE")
     cal = gh("api", "graphql", "-f", "query={ user(login: \"%s\") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }" % USER)
     days = [(d["date"], d["contributionCount"]) for wk in cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"] for d in wk["contributionDays"]]
+    stats_file = os.path.expanduser("~/.claude/stats-cache.json")
+    if os.path.exists(stats_file):                 # Claude Code writes this when you run /stats
+        with open(stats_file, encoding="utf-8") as f:
+            out["claude-code.svg"] = claude_card(json.load(f))
+        out["rule-claude.svg"] = rule("claude code")
     out["telemetry.svg"] = telemetry(days, len(public), sum(r["stargazerCount"] for r in public.values()))
     for name, svg in list(out.items()):
         # A second copy with no backdrop, for GitHub's dark themes: the default one is near
