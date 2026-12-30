@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="jc denton. I am listening.">
+<style>
+.row{opacity:0;animation:on .25s steps(2) forwards}
+.lid,.iris{fill:#22d3ee}
+.pupil{fill:#0e7490;animation:wake .5s 1.1s steps(3) forwards}
+.blink{transform-origin:241.0px 162.0px;animation:blink 9s 5s infinite}
+.name{font:600 54px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em;fill:#22d3ee;opacity:0;animation:on .4s 1.2s forwards}
+.say{font:17px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;opacity:0;animation:on .3s forwards}
+.tag{font:12px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em;fill:#8d8fad}
+.cur{fill:#22d3ee;opacity:0;animation:on .1s 3.4s forwards,cur 1.1s 3.4s steps(1) infinite}
+@keyframes on{to{opacity:1}}
+@keyframes wake{to{fill:#f04a4a}}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.08)}}
+@keyframes cur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.row,.name,.say,.cur{animation:none;opacity:1}.pupil{animation:none;fill:#f04a4a}.blink{animation:none}}
+</style>
+<defs>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#0891b2" opacity=".05"/></pattern>
+<radialGradient id="glow" cx="22%" cy="50%" r="55%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".13"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="340" fill="#0a0a0f"/><rect width="1200" height="340" fill="url(#glow)"/><rect width="1200" height="340" fill="url(#scan)"/>
+<rect x=".5" y=".5" width="1199" height="339" fill="none" stroke="#20213a"/>
+<path d="M1 22V1h21M1199 318v21h-21" fill="none" stroke="#0e7490" stroke-width="2"/>
+<text class="tag" x="28" y="34">// PROFILE</text><text class="tag" x="1172" y="34" text-anchor="end">STATUS NOMINAL</text>
+<g class="blink">
+<g class="row" style="animation-delay:0.000s"></g>
+<g class="row" style="animation-delay:0.045s"><rect class="lid" x="232" y="102" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.090s"><rect class="lid" x="202" y="108" width="78" height="6.7"/></g>
+<g class="row" style="animation-delay:0.135s"><rect class="lid" x="178" y="114" width="48" height="6.7"/><rect class="lid" x="256" y="114" width="48" height="6.7"/></g>
+<g class="row" style="animation-delay:0.180s"><rect class="lid" x="160" y="120" width="36" height="6.7"/><rect class="iris" x="226" y="120" width="30" height="6.7"/><rect class="lid" x="286" y="120" width="36" height="6.7"/></g>
+<g class="row" style="animation-delay:0.225s"><rect class="lid" x="142" y="126" width="30" height="6.7"/><rect class="iris" x="214" y="126" width="24" height="6.7"/><rect class="pupil" x="238" y="126" width="6" height="6.7"/><rect class="iris" x="244" y="126" width="24" height="6.7"/><rect class="lid" x="310" y="126" width="30" height="6.7"/></g>
+<g class="row" style="animation-delay:0.270s"><rect class="lid" x="130" y="132" width="24" height="6.7"/><rect class="iris" x="208" y="132" width="30" height="6.7"/><rect class="pupil" x="238" y="132" width="6" height="6.7"/><rect class="iris" x="244" y="132" width="30" height="6.7"/><rect class="lid" x="328" y="132" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.315s"><rect class="lid" x="118" y="138" width="18" height="6.7"/><rect class="iris" x="202" y="138" width="24" height="6.7"/><rect class="pupil" x="232" y="138" width="18" height="6.7"/><rect class="iris" x="256" y="138" width="24" height="6.7"/><rect class="lid" x="346" y="138" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.360s"><rect class="lid" x="100" y="144" width="24" height="6.7"/><rect class="iris" x="202" y="144" width="18" height="6.7"/><rect class="pupil" x="232" y="144" width="18" height="6.7"/><rect class="iris" x="262" y="144" width="18" height="6.7"/><rect class="lid" x="358" y="144" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.405s"><rect class="lid" x="88" y="150" width="24" height="6.7"/><rect class="iris" x="202" y="150" width="12" height="6.7"/><rect class="pupil" x="232" y="150" width="18" height="6.7"/><rect class="iris" x="268" y="150" width="12" height="6.7"/><rect class="lid" x="370" y="150" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.450s"><rect class="lid" x="76" y="156" width="18" height="6.7"/><rect class="iris" x="196" y="156" width="18" height="6.7"/><rect class="pupil" x="232" y="156" width="18" height="6.7"/><rect class="iris" x="268" y="156" width="18" height="6.7"/><rect class="lid" x="388" y="156" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.495s"><rect class="lid" x="76" y="162" width="18" height="6.7"/><rect class="iris" x="196" y="162" width="18" height="6.7"/><rect class="pupil" x="232" y="162" width="18" height="6.7"/><rect class="iris" x="268" y="162" width="18" height="6.7"/><rect class="lid" x="388" y="162" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.540s"><rect class="lid" x="88" y="168" width="24" height="6.7"/><rect class="iris" x="202" y="168" width="12" height="6.7"/><rect class="pupil" x="232" y="168" width="18" height="6.7"/><rect class="iris" x="268" y="168" width="12" height="6.7"/><rect class="lid" x="370" y="168" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.585s"><rect class="lid" x="100" y="174" width="24" height="6.7"/><rect class="iris" x="202" y="174" width="18" height="6.7"/><rect class="pupil" x="232" y="174" width="18" height="6.7"/><rect class="iris" x="262" y="174" width="18" height="6.7"/><rect class="lid" x="358" y="174" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.630s"><rect class="lid" x="118" y="180" width="18" height="6.7"/><rect class="iris" x="202" y="180" width="24" height="6.7"/><rect class="pupil" x="232" y="180" width="18" height="6.7"/><rect class="iris" x="256" y="180" width="24" height="6.7"/><rect class="lid" x="346" y="180" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.675s"><rect class="lid" x="130" y="186" width="24" height="6.7"/><rect class="iris" x="208" y="186" width="30" height="6.7"/><rect class="pupil" x="238" y="186" width="6" height="6.7"/><rect class="iris" x="244" y="186" width="30" height="6.7"/><rect class="lid" x="328" y="186" width="24" height="6.7"/></g>
+<g class="row" style="animation-delay:0.720s"><rect class="lid" x="142" y="192" width="30" height="6.7"/><rect class="iris" x="214" y="192" width="24" height="6.7"/><rect class="pupil" x="238" y="192" width="6" height="6.7"/><rect class="iris" x="244" y="192" width="24" height="6.7"/><rect class="lid" x="310" y="192" width="30" height="6.7"/></g>
+<g class="row" style="animation-delay:0.765s"><rect class="lid" x="160" y="198" width="36" height="6.7"/><rect class="iris" x="226" y="198" width="30" height="6.7"/><rect class="lid" x="286" y="198" width="36" height="6.7"/></g>
+<g class="row" style="animation-delay:0.810s"><rect class="lid" x="178" y="204" width="48" height="6.7"/><rect class="lid" x="256" y="204" width="48" height="6.7"/></g>
+<g class="row" style="animation-delay:0.855s"><rect class="lid" x="202" y="210" width="78" height="6.7"/></g>
+<g class="row" style="animation-delay:0.900s"><rect class="lid" x="232" y="216" width="18" height="6.7"/></g>
+<g class="row" style="animation-delay:0.945s"></g>
+</g>
+<text class="name" x="482" y="140">JC DENTON</text>
+<text class="say" style="animation-delay:1.5s" x="482" y="196" fill="#22d3ee"><tspan fill="#0e7490">&gt; </tspan>uplink established.</text><text class="say" style="animation-delay:2.2s" x="482" y="224" fill="#e0e0e8"><tspan fill="#0e7490">&gt; </tspan>I make tools I wanted to exist.</text><text class="say" style="animation-delay:3.0s" x="482" y="252" fill="#22d3ee"><tspan fill="#0e7490">&gt; </tspan>I am listening.</text>
+<rect class="cur" x="660" y="237" width="10" height="18"/>
+</svg>

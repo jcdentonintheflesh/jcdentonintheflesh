@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="1200" height="34" role="img" aria-label="telemetry">
+<rect width="1200" height="34" fill="#0a0a0f"/>
+<text x="16" y="22" style="font:600 13px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.2em" fill="#22d3ee"><tspan fill="#0e7490">// </tspan>TELEMETRY</text>
+<path d="M169 17H1184" stroke="#20213a"/><rect x="1180" y="13" width="8" height="8" fill="#0e7490"/>
+</svg>

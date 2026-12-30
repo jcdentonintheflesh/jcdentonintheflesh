@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Build the images for the GitHub profile README.
+
+    python3 build.py
+
+Writes the header, the section rules, one card per project and the telemetry panel into
+assets/. All of it is plain SVG with CSS animation, no scripts and no outside fonts, which is
+what GitHub allows in an image. Star counts and the contribution trace are read from GitHub
+through the `gh` command when this runs, so run it again to refresh them. The eye is the same
+shape the Sovereign start-up draws, computed from the same curves.
+"""
+import json
+import os
+import re
+import subprocess
+from html import escape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BG, CYAN, DIM, RED, TEXT, MUTED, LINE = "#0a0a0f", "#22d3ee", "#0e7490", "#f04a4a", "#e0e0e8", "#8d8fad", "#20213a"
+MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+COLS, ROWS, PX = 57, 22, 6
+
+
+def kind(px, py):
+    """Lid, iris, pupil or nothing at a point of the eye."""
+    ax, ay = abs(px), abs(py)
+    if not (ax < 28 and ay <= 9.6 * (1 - (ax / 28.0) ** 1.55)):
+        return ""
+    if not (ax < 25.2 and ay <= 7.7 * (1 - (ax / 25.2) ** 1.55)):
+        return "lid"
+    if (px / 1.35) ** 2 + (py / 6.3) ** 2 <= 1:
+        return "pupil"
+    return "iris" if 4.4 <= (px * px + py * py) ** 0.5 <= 7.1 else ""
+
+
+def eye(x0, y0):
+    """The eye as runs of pixels, one group per row so the rows can light up in turn."""
+    out = []
+    for r in range(ROWS):
+        runs, c = [], 0
+        while c < COLS:
+            k = kind(c - (COLS - 1) / 2, r - (ROWS - 1) / 2)
+            n = c
+            while n < COLS and kind(n - (COLS - 1) / 2, r - (ROWS - 1) / 2) == k:
+                n += 1
+            if k:
+                runs.append(f'<rect class="{k}" x="{x0 + c * PX}" y="{y0 + r * PX}" width="{(n - c) * PX}" height="{PX + 0.7}"/>')
+            c = n
+        out.append(f'<g class="row" style="animation-delay:{r * 0.045:.3f}s">{"".join(runs)}</g>')
+    return "\n".join(out)
+
+
+def header():
+    w, h = 1200, 340
+    ex, ey = 70, (h - ROWS * PX) // 2 - 8
+    tx = ex + COLS * PX + 70
+    lines = [("uplink established.", CYAN, 1.5), ("I make tools I wanted to exist.", TEXT, 2.2), ("I am listening.", CYAN, 3.0)]
+    status = "".join(
+        f'<text class="say" style="animation-delay:{d}s" x="{tx}" y="{196 + i * 28}" fill="{col}">'
+        f'<tspan fill="{DIM}">&gt; </tspan>{t}</text>' for i, (t, col, d) in enumerate(lines))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="jc denton. I am listening.">
+<style>
+.row{{opacity:0;animation:on .25s steps(2) forwards}}
+.lid,.iris{{fill:{CYAN}}}
+.pupil{{fill:{DIM};animation:wake .5s 1.1s steps(3) forwards}}
+.blink{{transform-origin:{ex + COLS * PX / 2}px {ey + ROWS * PX / 2}px;animation:blink 9s 5s infinite}}
+.name{{font:600 54px {MONO};letter-spacing:.2em;fill:{CYAN};opacity:0;animation:on .4s 1.2s forwards}}
+.say{{font:17px {MONO};opacity:0;animation:on .3s forwards}}
+.tag{{font:12px {MONO};letter-spacing:.2em;fill:{MUTED}}}
+.cur{{fill:{CYAN};opacity:0;animation:on .1s 3.4s forwards,cur 1.1s 3.4s steps(1) infinite}}
+@keyframes on{{to{{opacity:1}}}}
+@keyframes wake{{to{{fill:{RED}}}}}
+@keyframes blink{{0%,96%,100%{{transform:scaleY(1)}}98%{{transform:scaleY(.08)}}}}
+@keyframes cur{{50%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{.row,.name,.say,.cur{{animation:none;opacity:1}}.pupil{{animation:none;fill:{RED}}}.blink{{animation:none}}}}
+</style>
+<defs>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#0891b2" opacity=".05"/></pattern>
+<radialGradient id="glow" cx="22%" cy="50%" r="55%"><stop offset="0" stop-color="{CYAN}" stop-opacity=".13"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="{w}" height="{h}" fill="{BG}"/><rect width="{w}" height="{h}" fill="url(#glow)"/><rect width="{w}" height="{h}" fill="url(#scan)"/>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{LINE}"/>
+<path d="M1 22V1h21M{w - 1} {h - 22}v21h-21" fill="none" stroke="{DIM}" stroke-width="2"/>
+<text class="tag" x="28" y="34">// PROFILE</text><text class="tag" x="{w - 28}" y="34" text-anchor="end">STATUS NOMINAL</text>
+<g class="blink">
+{eye(ex, ey)}
+</g>
+<text class="name" x="{tx}" y="140">JC DENTON</text>
+{status}
+<rect class="cur" x="{tx + 178}" y="{196 + (len(lines) - 1) * 28 - 15}" width="10" height="18"/>
+</svg>
+'''
+
+
+def rule(label):
+    w, h = 1200, 34
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{label}">
+<rect width="{w}" height="{h}" fill="{BG}"/>
+<text x="16" y="22" style="font:600 13px {MONO};letter-spacing:.2em" fill="{CYAN}"><tspan fill="{DIM}">// </tspan>{label.upper()}</text>
+<path d="M{len(label) * 11 + 70} 17H{w - 16}" stroke="{LINE}"/><rect x="{w - 20}" y="13" width="8" height="8" fill="{DIM}"/>
+</svg>
+'''
+
+
+USER = "jcdentonintheflesh"
+AMBER, GREEN, SLATE = "#fbbf24", "#34d399", "#5f6185"
+# name, status, two lines of description. Stars and language come from GitHub.
+PROJECTS = [
+    ("sarif", "NOMINAL", "finds award flights and counts", "your visa days. runs locally."),
+    ("claude-cage", "NOMINAL", "claude code in a docker box, so it", "can't touch your ssh keys."),
+    ("sigil", "NOMINAL", "markdown reader for mac.", "native, no electron."),
+    ("claude-code-cheatsheet", "NOMINAL", "the claude code cheat sheet", "as a skill."),
+    ("return-to-dim", "DORMANT", "brings back the dim blue", "theme on x."),
+    ("sovereign", "CLASSIFIED", "tells you which claude code session", "is waiting on you. not out yet."),
+]
+STATE = {"NOMINAL": CYAN, "DORMANT": SLATE, "CLASSIFIED": "#a78bfa"}
+
+
+def gh(*args):
+    return json.loads(subprocess.run(["gh"] + list(args), capture_output=True, text=True, check=True).stdout)
+
+
+def frame(w, h, label, right=""):
+    return f'''<rect width="{w}" height="{h}" fill="{BG}"/><rect width="{w}" height="{h}" fill="url(#scan)"/>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{LINE}"/>
+<path d="M1 18V1h17M{w - 1} {h - 18}v17h-17" fill="none" stroke="{DIM}" stroke-width="2"/>
+<text x="20" y="28" style="font:11px {MONO};letter-spacing:.2em" fill="{MUTED}">// {label}</text>
+<text x="{w - 20}" y="28" text-anchor="end" style="font:11px {MONO};letter-spacing:.2em" fill="{MUTED}">{right}</text>'''
+
+
+SCAN = '<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#0891b2" opacity=".05"/></pattern></defs>'
+
+
+def card(name, status, line1, line2, stars, lang):
+    w, h, col = 590, 190, STATE[status]
+    size = 30 if len(name) <= 14 else 22
+    star = "" if not stars else (
+        f'<rect x="{w - 112}" y="52" width="92" height="34" fill="none" stroke="{LINE}"/>'
+        f'<path d="M{w - 94} 61l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="{AMBER}"/>'
+        f'<text x="{w - 32}" y="76" text-anchor="end" style="font:600 18px {MONO}" fill="{TEXT}">{stars}</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(name)}: {escape(line1 + " " + line2)}">
+<style>.led{{animation:led 2.4s ease-in-out infinite}}@keyframes led{{50%{{opacity:.35}}}}@media (prefers-reduced-motion:reduce){{.led{{animation:none}}}}</style>
+{SCAN}{frame(w, h, "PROJECT", escape(lang or ""))}
+<text x="20" y="80" style="font:600 {size}px {MONO};letter-spacing:.04em" fill="{CYAN if status != "DORMANT" else TEXT}">{escape(name)}</text>
+{star}
+<text x="20" y="116" style="font:15px {MONO}" fill="{TEXT}">{escape(line1)}</text>
+<text x="20" y="138" style="font:15px {MONO}" fill="{TEXT}">{escape(line2)}</text>
+<rect class="{"led" if status == "NOMINAL" else ""}" x="20" y="158" width="9" height="9" fill="{col}"/>
+<text x="38" y="167" style="font:600 11px {MONO};letter-spacing:.2em" fill="{col}">{status}</text>
+</svg>
+'''
+
+
+def button(tag, label, solid):
+    """A link button: a small tag on the left, the label on the right."""
+    tw, lw, h = len(tag) * 9 + 26, len(label) * 9.6 + 34, 34
+    w = int(tw + lw)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(tag + " " + label)}">
+<rect width="{w}" height="{h}" fill="{BG}"/><rect x="{tw}" width="{w - tw}" height="{h}" fill="{CYAN if solid else BG}"/>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" fill="none" stroke="{CYAN if solid else DIM}"/>
+<text x="{tw / 2}" y="22" text-anchor="middle" style="font:600 12px {MONO};letter-spacing:.14em" fill="{CYAN}">{escape(tag)}</text>
+<text x="{tw + (w - tw) / 2}" y="22" text-anchor="middle" style="font:600 12px {MONO};letter-spacing:.14em" fill="{BG if solid else TEXT}">{escape(label)}</text>
+</svg>
+'''
+
+
+def telemetry(days, repos, stars):
+    """The year as a signal trace: one bar per week, and four readouts beside it."""
+    w, h = 1200, 300
+    weeks = [sum(c for _, c in days[i:i + 7]) for i in range(0, len(days), 7)]
+    total, active, best = sum(c for _, c in days), sum(1 for _, c in days if c), max(days, key=lambda d: d[1])
+    x0, y0, gw, gh_ = 470, 70, 690, 170
+    top = max(weeks) or 1
+    step = gw / len(weeks)
+    bars = "".join(
+        f'<rect class="bar" style="animation-delay:{i * 0.018:.2f}s" x="{x0 + i * step + 1:.1f}" y="{y0 + gh_ - max(2, v / top * gh_):.1f}" '
+        f'width="{step - 3:.1f}" height="{max(2, v / top * gh_):.1f}" fill="{CYAN if v else LINE}" opacity="{0.35 + 0.65 * v / top if v else 1:.2f}"/>'
+        for i, v in enumerate(weeks))
+    months, seen = "", None
+    for i in range(0, len(days), 7):
+        m = days[i][0][5:7]
+        if m != seen:
+            seen = m
+            if i < 21 and days[min(len(days) - 1, i + 21)][0][5:7] != m:
+                continue                           # a sliver of a month at the left edge gets no label
+            months += f'<text x="{x0 + i / 7 * step:.1f}" y="{y0 + gh_ + 20}" style="font:10px {MONO};letter-spacing:.1em" fill="{MUTED}">{["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][int(m) - 1]}</text>'
+    tiles = [("CONTRIBUTIONS", total, "last 12 months"), ("ACTIVE DAYS", active, "days with a commit"),
+             ("BEST DAY", best[1], best[0]), ("STARS", stars, f"across {repos} public repos")]
+    cells = "".join(
+        f'<rect x="{30 + (i % 2) * 205}" y="{56 + (i // 2) * 108}" width="190" height="94" fill="#0e0e16" stroke="{LINE}"/>'
+        f'<text x="{44 + (i % 2) * 205}" y="{78 + (i // 2) * 108}" style="font:10px {MONO};letter-spacing:.16em" fill="{MUTED}">{k}</text>'
+        f'<text x="{44 + (i % 2) * 205}" y="{116 + (i // 2) * 108}" style="font:600 30px {MONO}" fill="{CYAN}">{v}</text>'
+        f'<text x="{44 + (i % 2) * 205}" y="{137 + (i // 2) * 108}" style="font:10px {MONO}" fill="{SLATE}">{n}</text>'
+        for i, (k, v, n) in enumerate(tiles))
+    grid = "".join(f'<path d="M{x0} {y0 + gh_ * k / 4:.0f}H{x0 + gw}" stroke="{LINE}" stroke-dasharray="2 5"/>' for k in range(5))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{total} contributions in the last 12 months on {active} days">
+<style>.bar{{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:up .5s ease-out forwards}}@keyframes up{{to{{transform:scaleY(1)}}}}@media (prefers-reduced-motion:reduce){{.bar{{animation:none;transform:none}}}}</style>
+{SCAN}{frame(w, h, "TELEMETRY", "COMMITS PER WEEK")}
+{cells}{grid}{bars}{months}
+</svg>
+'''
+
+
+def main():
+    os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
+    out = {"header.svg": header(), "rule-open.svg": rule("open source"), "rule-closed.svg": rule("not public"), "rule-comms.svg": rule("comms"),
+           "rule-telemetry.svg": rule("telemetry"), "btn-x.svg": button("X", "@VXDENTON", True),
+           "btn-site.svg": button("//", "PORTFOLIO", False), "btn-tg.svg": button("TG", "VXDENTON", False)}
+    public = {r["name"]: r for r in gh("repo", "list", USER, "--visibility", "public", "--limit", "100", "--json", "name,stargazerCount,primaryLanguage") if r["name"] != USER}
+    for name, status, l1, l2 in PROJECTS:
+        r = public.get(name)
+        out[f"card-{name}.svg"] = card(name, status, l1, l2, r["stargazerCount"] if r else None,
+                                       ((r or {}).get("primaryLanguage") or {}).get("name", "") if r else "PRIVATE")
+    cal = gh("api", "graphql", "-f", "query={ user(login: \"%s\") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }" % USER)
+    days = [(d["date"], d["contributionCount"]) for wk in cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"] for d in wk["contributionDays"]]
+    out["telemetry.svg"] = telemetry(days, len(public), sum(r["stargazerCount"] for r in public.values()))
+    for name, svg in list(out.items()):
+        # A second copy with no backdrop, for GitHub's dark themes: the default one is near
+        # black and "dimmed" is grey, and a fixed black panel only suits the first. The solid
+        # copy is shown on the light theme, where it reads as a dark screen on the page.
+        clear = re.sub(r'(<rect (?:x="[^"]*" )?width="[^"]*" height="[^"]*") fill="%s"/>' % BG, r'\1 fill="none"/>', svg)
+        out[name.replace(".svg", "-clear.svg")] = clear.replace('fill="#0e0e16"', 'fill="#8d8fad" fill-opacity=".07"')
+    for name, svg in out.items():
+        with open(os.path.join(HERE, "assets", name), "w", encoding="utf-8") as f:
+            f.write(svg)
+    print(f"wrote {len(out)} images")
+
+
+if __name__ == "__main__":
+    main()

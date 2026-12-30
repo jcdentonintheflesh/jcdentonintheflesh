@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 34" width="164" height="34" role="img" aria-label="// PORTFOLIO">
+<rect width="164" height="34" fill="#0a0a0f"/><rect x="44" width="120" height="34" fill="#0a0a0f"/>
+<rect x=".5" y=".5" width="163" height="33" fill="none" stroke="#0e7490"/>
+<text x="22.0" y="22" text-anchor="middle" style="font:600 12px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.14em" fill="#22d3ee">//</text>
+<text x="104.0" y="22" text-anchor="middle" style="font:600 12px ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.14em" fill="#e0e0e8">PORTFOLIO</text>
+</svg>
